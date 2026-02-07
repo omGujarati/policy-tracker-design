@@ -1,0 +1,3435 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InsureFlow - Insurance Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      .sidebar-item {
+        transition: all 0.2s ease;
+      }
+
+      .sidebar-item:hover {
+        background: rgba(59, 130, 246, 0.1);
+      }
+
+      .sidebar-item.active {
+        background: linear-gradient(
+          90deg,
+          rgba(59, 130, 246, 0.15) 0%,
+          rgba(59, 130, 246, 0.05) 100%
+        );
+        border-left: 3px solid #3b82f6;
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -8px rgba(59, 130, 246, 0.15);
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      }
+
+      .gradient-blue {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      }
+
+      .gradient-green {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      }
+
+      .gradient-orange {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      }
+
+      .gradient-red {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      }
+
+      .gradient-purple {
+        background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+      }
+
+      .gradient-cyan {
+        background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      }
+
+      .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .scrollbar-thin::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+
+      .scrollbar-thin::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+      }
+
+      .submenu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .submenu.open {
+        max-height: 500px;
+      }
+
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(0.8);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.3);
+          opacity: 0;
+        }
+      }
+
+      .notification-badge::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: #ef4444;
+        animation: pulse-ring 1.5s infinite;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-slate-50 overflow-auto">
+    <div class="flex h-full">
+      <!-- Left Sidebar -->
+      <aside
+        class="w-72 bg-white border-r border-slate-200 flex flex-col h-full fixed left-0 top-0 z-30"
+      >
+        <!-- Logo -->
+        <div class="p-6 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 gradient-blue rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30"
+            >
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h1 id="company-name" class="text-xl font-bold text-slate-800">
+                InsureFlow
+              </h1>
+              <p class="text-xs text-slate-500">Insurance CRM</p>
+            </div>
+          </div>
+        </div>
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto scrollbar-thin py-4">
+          <ul class="space-y-1 px-3">
+            <!-- Dashboard -->
+            <li>
+              <button
+                onclick="navigateTo('dashboard')"
+                class="sidebar-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 font-medium"
+                data-page="dashboard"
+              >
+                <svg
+                  class="w-5 h-5 text-blue-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                  /></svg
+                ><span>Dashboard</span>
+              </button>
+            </li>
+            <!-- Life Insurance -->
+            <li>
+              <button
+                onclick="toggleSubmenu('life')"
+                class="sidebar-item w-full flex items-center justify-between px-4 py-3 rounded-xl text-slate-600"
+              >
+                <div class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    /></svg
+                  ><span>Life Insurance</span>
+                </div>
+                <svg
+                  class="w-4 h-4 transition-transform"
+                  id="life-arrow"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <ul class="submenu pl-12 space-y-1" id="life-submenu">
+                <li>
+                  <button
+                    onclick="navigateTo('policies')"
+                    class="w-full text-left py-2 text-sm text-slate-500 hover:text-blue-600"
+                  >
+                    All Policies
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="w-full text-left py-2 text-sm text-slate-500 hover:text-blue-600"
+                  >
+                    Term Insurance
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="w-full text-left py-2 text-sm text-slate-500 hover:text-blue-600"
+                  >
+                    ULIP Plans
+                  </button>
+                </li>
+              </ul>
+            </li>
+            <!-- General Insurance -->
+            <li>
+              <button
+                onclick="toggleSubmenu('general')"
+                class="sidebar-item w-full flex items-center justify-between px-4 py-3 rounded-xl text-slate-600"
+              >
+                <div class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                    /></svg
+                  ><span>General Insurance</span>
+                </div>
+                <svg
+                  class="w-4 h-4 transition-transform"
+                  id="general-arrow"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <ul class="submenu pl-12 space-y-1" id="general-submenu">
+                <li>
+                  <button
+                    class="w-full text-left py-2 text-sm text-slate-500 hover:text-blue-600"
+                  >
+                    Motor Insurance
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="w-full text-left py-2 text-sm text-slate-500 hover:text-blue-600"
+                  >
+                    Health Insurance
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="w-full text-left py-2 text-sm text-slate-500 hover:text-blue-600"
+                  >
+                    Property Insurance
+                  </button>
+                </li>
+              </ul>
+            </li>
+            <!-- Payments -->
+            <li>
+              <button
+                onclick="toggleSubmenu('payments')"
+                class="sidebar-item w-full flex items-center justify-between px-4 py-3 rounded-xl text-slate-600"
+              >
+                <div class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-emerald-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                    /></svg
+                  ><span>Payments</span>
+                </div>
+                <svg
+                  class="w-4 h-4 transition-transform"
+                  id="payments-arrow"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <ul class="submenu pl-12 space-y-1" id="payments-submenu">
+                <li>
+                  <button
+                    onclick="navigateTo('payment-due')"
+                    class="w-full text-left py-2 text-sm text-slate-500 hover:text-blue-600"
+                  >
+                    Payment Due
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onclick="navigateTo('payment-received')"
+                    class="w-full text-left py-2 text-sm text-slate-500 hover:text-blue-600"
+                  >
+                    Payment Received
+                  </button>
+                </li>
+              </ul>
+            </li>
+            <!-- Renewals -->
+            <li>
+              <button
+                onclick="navigateTo('renewals')"
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-cyan-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                  /></svg
+                ><span>Renewals</span>
+                <span
+                  class="ml-auto bg-orange-100 text-orange-600 text-xs font-semibold px-2 py-0.5 rounded-full"
+                  >12</span
+                >
+              </button>
+            </li>
+            <!-- Claims -->
+            <li>
+              <button
+                onclick="navigateTo('claims')"
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-red-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  /></svg
+                ><span>Claims</span>
+                <span
+                  class="ml-auto bg-red-100 text-red-600 text-xs font-semibold px-2 py-0.5 rounded-full"
+                  >5</span
+                >
+              </button>
+            </li>
+            <!-- Leads -->
+            <li>
+              <button
+                onclick="navigateTo('leads')"
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-purple-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                  /></svg
+                ><span>Leads</span>
+                <span
+                  class="ml-auto bg-purple-100 text-purple-600 text-xs font-semibold px-2 py-0.5 rounded-full"
+                  >28</span
+                >
+              </button>
+            </li>
+            <!-- Services -->
+            <li class="pt-4">
+              <p
+                class="px-4 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2"
+              >
+                Services
+              </p>
+            </li>
+            <li>
+              <button
+                onclick="navigateTo('new-policy')"
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-blue-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                  /></svg
+                ><span>New Policy</span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-cyan-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                  /></svg
+                ><span>Renew Policy</span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-amber-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"
+                  /></svg
+                ><span>Claim Assistance</span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-indigo-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                  /></svg
+                ><span>Endorsement</span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-teal-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+                  /></svg
+                ><span>Document Upload</span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-pink-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"
+                  /></svg
+                ><span>Customer Support</span>
+              </button>
+            </li>
+            <!-- Companies -->
+            <li class="pt-4">
+              <p
+                class="px-4 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2"
+              >
+                Organization
+              </p>
+            </li>
+            <li>
+              <button
+                onclick="navigateTo('companies')"
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-slate-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                  /></svg
+                ><span>Companies</span>
+              </button>
+            </li>
+            <!-- Settings -->
+            <li class="pt-4">
+              <p
+                class="px-4 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2"
+              >
+                System
+              </p>
+            </li>
+            <li>
+              <button
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-slate-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                  /></svg
+                ><span>Notifications</span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600"
+              >
+                <svg
+                  class="w-5 h-5 text-slate-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  /></svg
+                ><span>Settings</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <!-- User Profile -->
+        <div class="p-4 border-t border-slate-100">
+          <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+            <div
+              class="w-10 h-10 gradient-blue rounded-full flex items-center justify-center text-white font-semibold"
+            >
+              RK
+            </div>
+            <div class="flex-1 min-w-0">
+              <p
+                id="advisor-name"
+                class="text-sm font-semibold text-slate-800 truncate"
+              >
+                Rajesh Kumar
+              </p>
+              <p class="text-xs text-slate-500">Senior Advisor</p>
+            </div>
+            <button class="text-slate-400 hover:text-slate-600">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <!-- Main Content -->
+      <main class="flex-1 ml-72">
+        <!-- Top Header -->
+        <header
+          class="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-slate-200"
+        >
+          <div class="flex items-center justify-between px-8 py-4">
+            <!-- Search -->
+            <div class="flex items-center gap-4 flex-1 max-w-xl">
+              <div class="relative flex-1">
+                <svg
+                  class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  /></svg
+                ><input
+                  type="text"
+                  placeholder="Search policies, customers, claims..."
+                  class="w-full pl-12 pr-4 py-3 bg-slate-100 border-0 rounded-xl text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                />
+              </div>
+            </div>
+            <!-- Right Actions -->
+            <div class="flex items-center gap-4">
+              <!-- Quick Add -->
+              <button
+                onclick="navigateTo('new-policy')"
+                class="gradient-blue text-white px-4 py-2.5 rounded-xl font-medium flex items-center gap-2 shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 transition-all"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                  /></svg
+                ><span>New Policy</span>
+              </button>
+              <!-- Notifications -->
+              <button
+                class="relative p-3 bg-slate-100 rounded-xl hover:bg-slate-200 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-slate-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                  /></svg
+                ><span
+                  class="notification-badge absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full"
+                ></span>
+              </button>
+              <!-- Messages -->
+              <button
+                class="relative p-3 bg-slate-100 rounded-xl hover:bg-slate-200 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-slate-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                  /></svg
+                ><span
+                  class="absolute top-2 right-2 w-2.5 h-2.5 bg-blue-500 rounded-full"
+                ></span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Page Content -->
+        <div class="p-8" id="page-content">
+          <!-- Dashboard Page -->
+          <div id="dashboard-page">
+            <!-- Page Header -->
+            <div class="mb-8">
+              <h2 class="text-2xl font-bold text-slate-800">
+                Dashboard Overview
+              </h2>
+              <p class="text-slate-500 mt-1">
+                Welcome back! Here's what's happening with your insurance
+                business.
+              </p>
+            </div>
+            <!-- Stats Cards -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6 mb-8"
+            >
+              <!-- Total Policies -->
+              <div
+                class="stat-card card-hover rounded-2xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div
+                    class="w-12 h-12 gradient-blue rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30"
+                  >
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="text-green-500 text-sm font-medium flex items-center gap-1"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 10l7-7m0 0l7 7m-7-7v18"
+                      />
+                    </svg>
+                    12%
+                  </span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800">2,847</h3>
+                <p class="text-slate-500 text-sm mt-1">Total Policies</p>
+              </div>
+              <!-- Premium Collected -->
+              <div
+                class="stat-card card-hover rounded-2xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div
+                    class="w-12 h-12 gradient-green rounded-xl flex items-center justify-center shadow-lg shadow-green-500/30"
+                  >
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="text-green-500 text-sm font-medium flex items-center gap-1"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 10l7-7m0 0l7 7m-7-7v18"
+                      />
+                    </svg>
+                    8%
+                  </span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800">₹24.5L</h3>
+                <p class="text-slate-500 text-sm mt-1">Premium Collected</p>
+              </div>
+              <!-- Payment Due -->
+              <div
+                class="stat-card card-hover rounded-2xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div
+                    class="w-12 h-12 gradient-red rounded-xl flex items-center justify-center shadow-lg shadow-red-500/30"
+                  >
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="text-red-500 text-sm font-medium flex items-center gap-1"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                      />
+                    </svg>
+                    3%
+                  </span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800">₹8.2L</h3>
+                <p class="text-slate-500 text-sm mt-1">Payment Due</p>
+              </div>
+              <!-- Renewals Today -->
+              <div
+                class="stat-card card-hover rounded-2xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div
+                    class="w-12 h-12 gradient-orange rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/30"
+                  >
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                      />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800">12</h3>
+                <p class="text-slate-500 text-sm mt-1">Renewals Today</p>
+              </div>
+              <!-- Pending Claims -->
+              <div
+                class="stat-card card-hover rounded-2xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div
+                    class="w-12 h-12 gradient-purple rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30"
+                  >
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                      />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800">5</h3>
+                <p class="text-slate-500 text-sm mt-1">Pending Claims</p>
+              </div>
+              <!-- New Leads -->
+              <div
+                class="stat-card card-hover rounded-2xl p-6 border border-slate-200 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div
+                    class="w-12 h-12 gradient-cyan rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/30"
+                  >
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="text-green-500 text-sm font-medium flex items-center gap-1"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 10l7-7m0 0l7 7m-7-7v18"
+                      />
+                    </svg>
+                    24%
+                  </span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800">28</h3>
+                <p class="text-slate-500 text-sm mt-1">New Leads</p>
+              </div>
+            </div>
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+              <!-- Monthly Premium Chart -->
+              <div
+                class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6"
+              >
+                <div class="flex items-center justify-between mb-6">
+                  <div>
+                    <h3 class="text-lg font-semibold text-slate-800">
+                      Monthly Premium Collection
+                    </h3>
+                    <p class="text-sm text-slate-500">
+                      Revenue trend over the past 6 months
+                    </p>
+                  </div>
+                  <select
+                    class="px-3 py-2 bg-slate-100 border-0 rounded-lg text-sm text-slate-600 focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option>Last 6 Months</option>
+                    <option>Last Year</option>
+                  </select>
+                </div>
+                <!-- Chart Visualization -->
+                <div class="relative h-64">
+                  <div
+                    class="absolute inset-0 flex items-end justify-between gap-4 px-4"
+                  >
+                    <div class="flex-1 flex flex-col items-center">
+                      <div
+                        class="w-full gradient-blue rounded-t-lg"
+                        style="height: 45%"
+                      ></div>
+                      <span class="mt-2 text-xs text-slate-500">Jan</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div
+                        class="w-full gradient-blue rounded-t-lg"
+                        style="height: 65%"
+                      ></div>
+                      <span class="mt-2 text-xs text-slate-500">Feb</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div
+                        class="w-full gradient-blue rounded-t-lg"
+                        style="height: 55%"
+                      ></div>
+                      <span class="mt-2 text-xs text-slate-500">Mar</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div
+                        class="w-full gradient-blue rounded-t-lg"
+                        style="height: 80%"
+                      ></div>
+                      <span class="mt-2 text-xs text-slate-500">Apr</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div
+                        class="w-full gradient-blue rounded-t-lg"
+                        style="height: 70%"
+                      ></div>
+                      <span class="mt-2 text-xs text-slate-500">May</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div
+                        class="w-full gradient-blue rounded-t-lg"
+                        style="height: 90%"
+                      ></div>
+                      <span class="mt-2 text-xs text-slate-500">Jun</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Policy Distribution -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"
+              >
+                <h3 class="text-lg font-semibold text-slate-800 mb-6">
+                  Policy Distribution
+                </h3>
+                <div class="relative flex items-center justify-center">
+                  <!-- Donut Chart SVG -->
+                  <svg class="w-48 h-48" viewbox="0 0 100 100">
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      fill="none"
+                      stroke="#e2e8f0"
+                      stroke-width="20"
+                    />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      fill="none"
+                      stroke="#3b82f6"
+                      stroke-width="20"
+                      stroke-dasharray="157 94"
+                      stroke-dashoffset="0"
+                      transform="rotate(-90 50 50)"
+                    />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      fill="none"
+                      stroke="#10b981"
+                      stroke-width="20"
+                      stroke-dasharray="94 157"
+                      stroke-dashoffset="-157"
+                      transform="rotate(-90 50 50)"
+                    />
+                  </svg>
+                  <div class="absolute text-center">
+                    <span class="text-2xl font-bold text-slate-800">2,847</span>
+                    <p class="text-xs text-slate-500">Total</p>
+                  </div>
+                </div>
+                <div class="mt-6 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                      <span class="text-sm text-slate-600">Life Insurance</span>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-800"
+                      >62.5%</span
+                    >
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                      <span class="text-sm text-slate-600"
+                        >General Insurance</span
+                      >
+                    </div>
+                    <span class="text-sm font-semibold text-slate-800"
+                      >37.5%</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Company Performance -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-8"
+            >
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <h3 class="text-lg font-semibold text-slate-800">
+                    Company-wise Policy Performance
+                  </h3>
+                  <p class="text-sm text-slate-500">
+                    Performance breakdown by insurance provider
+                  </p>
+                </div>
+                <button
+                  class="text-blue-600 text-sm font-medium hover:text-blue-700"
+                >
+                  View All
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Company Card 1 -->
+                <div
+                  class="p-4 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-100"
+                >
+                  <div class="flex items-center gap-3 mb-3">
+                    <div
+                      class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm"
+                    >
+                      LIC
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-slate-800">LIC India</h4>
+                      <p class="text-xs text-slate-500">Life Insurance</p>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Policies</span>
+                      <span class="font-semibold text-slate-800">847</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Premium</span>
+                      <span class="font-semibold text-slate-800">₹8.5L</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 mt-2">
+                      <div
+                        class="bg-blue-600 h-2 rounded-full"
+                        style="width: 75%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Company Card 2 -->
+                <div
+                  class="p-4 bg-gradient-to-br from-green-50 to-white rounded-xl border border-green-100"
+                >
+                  <div class="flex items-center gap-3 mb-3">
+                    <div
+                      class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center text-white font-bold text-sm"
+                    >
+                      HD
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-slate-800">HDFC Life</h4>
+                      <p class="text-xs text-slate-500">Life Insurance</p>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Policies</span>
+                      <span class="font-semibold text-slate-800">562</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Premium</span>
+                      <span class="font-semibold text-slate-800">₹6.2L</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 mt-2">
+                      <div
+                        class="bg-green-600 h-2 rounded-full"
+                        style="width: 60%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Company Card 3 -->
+                <div
+                  class="p-4 bg-gradient-to-br from-orange-50 to-white rounded-xl border border-orange-100"
+                >
+                  <div class="flex items-center gap-3 mb-3">
+                    <div
+                      class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center text-white font-bold text-sm"
+                    >
+                      IC
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-slate-800">
+                        ICICI Lombard
+                      </h4>
+                      <p class="text-xs text-slate-500">General Insurance</p>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Policies</span>
+                      <span class="font-semibold text-slate-800">423</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Premium</span>
+                      <span class="font-semibold text-slate-800">₹4.8L</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 mt-2">
+                      <div
+                        class="bg-orange-600 h-2 rounded-full"
+                        style="width: 48%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Company Card 4 -->
+                <div
+                  class="p-4 bg-gradient-to-br from-purple-50 to-white rounded-xl border border-purple-100"
+                >
+                  <div class="flex items-center gap-3 mb-3">
+                    <div
+                      class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm"
+                    >
+                      SBI
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-slate-800">SBI Life</h4>
+                      <p class="text-xs text-slate-500">Life Insurance</p>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Policies</span>
+                      <span class="font-semibold text-slate-800">389</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Premium</span>
+                      <span class="font-semibold text-slate-800">₹3.9L</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 mt-2">
+                      <div
+                        class="bg-purple-600 h-2 rounded-full"
+                        style="width: 42%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Recent Activity Tables -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Payment Due Table -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 shadow-sm"
+              >
+                <div class="p-6 border-b border-slate-100">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h3 class="text-lg font-semibold text-slate-800">
+                        Payment Due
+                      </h3>
+                      <p class="text-sm text-slate-500">
+                        Upcoming premium payments
+                      </p>
+                    </div>
+                    <button
+                      onclick="navigateTo('payment-due')"
+                      class="text-blue-600 text-sm font-medium hover:text-blue-700"
+                    >
+                      View All
+                    </button>
+                  </div>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full">
+                    <thead class="bg-slate-50">
+                      <tr>
+                        <th
+                          class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-3"
+                        >
+                          Customer
+                        </th>
+                        <th
+                          class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-3"
+                        >
+                          Amount
+                        </th>
+                        <th
+                          class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-3"
+                        >
+                          Due Date
+                        </th>
+                        <th
+                          class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-3"
+                        >
+                          Status
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      <tr class="hover:bg-slate-50">
+                        <td class="px-6 py-4">
+                          <div class="flex items-center gap-3">
+                            <div
+                              class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold text-sm"
+                            >
+                              AS
+                            </div>
+                            <span class="font-medium text-slate-800"
+                              >Amit Sharma</span
+                            >
+                          </div>
+                        </td>
+                        <td class="px-6 py-4 text-slate-600">₹25,000</td>
+                        <td class="px-6 py-4 text-slate-600">25 Jan 2025</td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2.5 py-1 bg-red-100 text-red-600 rounded-full text-xs font-medium"
+                            >Due</span
+                          >
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-slate-50">
+                        <td class="px-6 py-4">
+                          <div class="flex items-center gap-3">
+                            <div
+                              class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-semibold text-sm"
+                            >
+                              PK
+                            </div>
+                            <span class="font-medium text-slate-800"
+                              >Priya Kapoor</span
+                            >
+                          </div>
+                        </td>
+                        <td class="px-6 py-4 text-slate-600">₹18,500</td>
+                        <td class="px-6 py-4 text-slate-600">28 Jan 2025</td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2.5 py-1 bg-orange-100 text-orange-600 rounded-full text-xs font-medium"
+                            >Pending</span
+                          >
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-slate-50">
+                        <td class="px-6 py-4">
+                          <div class="flex items-center gap-3">
+                            <div
+                              class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-semibold text-sm"
+                            >
+                              RG
+                            </div>
+                            <span class="font-medium text-slate-800"
+                              >Rahul Gupta</span
+                            >
+                          </div>
+                        </td>
+                        <td class="px-6 py-4 text-slate-600">₹32,000</td>
+                        <td class="px-6 py-4 text-slate-600">30 Jan 2025</td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2.5 py-1 bg-red-100 text-red-600 rounded-full text-xs font-medium"
+                            >Due</span
+                          >
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- Recent Claims Table -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 shadow-sm"
+              >
+                <div class="p-6 border-b border-slate-100">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h3 class="text-lg font-semibold text-slate-800">
+                        Recent Claims
+                      </h3>
+                      <p class="text-sm text-slate-500">
+                        Latest claim requests
+                      </p>
+                    </div>
+                    <button
+                      onclick="navigateTo('claims')"
+                      class="text-blue-600 text-sm font-medium hover:text-blue-700"
+                    >
+                      View All
+                    </button>
+                  </div>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full">
+                    <thead class="bg-slate-50">
+                      <tr>
+                        <th
+                          class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-3"
+                        >
+                          Claim ID
+                        </th>
+                        <th
+                          class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-3"
+                        >
+                          Customer
+                        </th>
+                        <th
+                          class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-3"
+                        >
+                          Amount
+                        </th>
+                        <th
+                          class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-3"
+                        >
+                          Status
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      <tr class="hover:bg-slate-50">
+                        <td class="px-6 py-4 font-medium text-slate-800">
+                          #CLM-2847
+                        </td>
+                        <td class="px-6 py-4 text-slate-600">Suresh Menon</td>
+                        <td class="px-6 py-4 text-slate-600">₹1,50,000</td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2.5 py-1 bg-orange-100 text-orange-600 rounded-full text-xs font-medium"
+                            >Pending</span
+                          >
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-slate-50">
+                        <td class="px-6 py-4 font-medium text-slate-800">
+                          #CLM-2846
+                        </td>
+                        <td class="px-6 py-4 text-slate-600">Anita Desai</td>
+                        <td class="px-6 py-4 text-slate-600">₹75,000</td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2.5 py-1 bg-green-100 text-green-600 rounded-full text-xs font-medium"
+                            >Approved</span
+                          >
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-slate-50">
+                        <td class="px-6 py-4 font-medium text-slate-800">
+                          #CLM-2845
+                        </td>
+                        <td class="px-6 py-4 text-slate-600">Vikram Singh</td>
+                        <td class="px-6 py-4 text-slate-600">₹2,00,000</td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2.5 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium"
+                            >Processing</span
+                          >
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Policies Page (Hidden by default) -->
+          <div id="policies-page" class="hidden">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-slate-800">All Policies</h2>
+              <p class="text-slate-500 mt-1">
+                Manage and track all insurance policies
+              </p>
+            </div>
+            <!-- Filters -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6"
+            >
+              <div class="flex flex-wrap gap-4">
+                <div class="relative flex-1 min-w-64">
+                  <svg
+                    class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    /></svg
+                  ><input
+                    type="text"
+                    placeholder="Search policies..."
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border-0 rounded-xl text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <select
+                  class="px-4 py-2.5 bg-slate-100 border-0 rounded-xl text-slate-600 focus:ring-2 focus:ring-blue-500"
+                >
+                  <option>All Companies</option>
+                  <option>LIC India</option>
+                  <option>HDFC Life</option>
+                  <option>ICICI Lombard</option>
+                </select>
+                <select
+                  class="px-4 py-2.5 bg-slate-100 border-0 rounded-xl text-slate-600 focus:ring-2 focus:ring-blue-500"
+                >
+                  <option>All Types</option>
+                  <option>Life Insurance</option>
+                  <option>General Insurance</option>
+                </select>
+                <select
+                  class="px-4 py-2.5 bg-slate-100 border-0 rounded-xl text-slate-600 focus:ring-2 focus:ring-blue-500"
+                >
+                  <option>All Status</option>
+                  <option>Active</option>
+                  <option>Expired</option>
+                  <option>Pending</option>
+                </select>
+              </div>
+            </div>
+            <!-- Table -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+            >
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Policy No.
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Customer
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Company
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Type
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Premium
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Expiry
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Status
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4 font-semibold text-blue-600">
+                        POL-2024-001
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold text-sm"
+                          >
+                            AS
+                          </div>
+                          <div>
+                            <p class="font-medium text-slate-800">
+                              Amit Sharma
+                            </p>
+                            <p class="text-xs text-slate-500">
+                              +91 98765 43210
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">LIC India</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-xs font-medium"
+                          >Life</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-slate-800 font-medium">
+                        ₹25,000/yr
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">15 Dec 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-green-100 text-green-600 rounded-full text-xs font-medium"
+                          >Active</span
+                        >
+                      </td>
+                      <td class="px-6 py-4">
+                        <button
+                          class="p-2 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600"
+                        >
+                          <svg
+                            class="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewbox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            />
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4 font-semibold text-blue-600">
+                        POL-2024-002
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-semibold text-sm"
+                          >
+                            PK
+                          </div>
+                          <div>
+                            <p class="font-medium text-slate-800">
+                              Priya Kapoor
+                            </p>
+                            <p class="text-xs text-slate-500">
+                              +91 87654 32109
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">HDFC Life</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-xs font-medium"
+                          >Life</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-slate-800 font-medium">
+                        ₹18,500/yr
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">28 Mar 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-green-100 text-green-600 rounded-full text-xs font-medium"
+                          >Active</span
+                        >
+                      </td>
+                      <td class="px-6 py-4">
+                        <button
+                          class="p-2 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600"
+                        >
+                          <svg
+                            class="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewbox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            />
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4 font-semibold text-blue-600">
+                        POL-2024-003
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-semibold text-sm"
+                          >
+                            RG
+                          </div>
+                          <div>
+                            <p class="font-medium text-slate-800">
+                              Rahul Gupta
+                            </p>
+                            <p class="text-xs text-slate-500">
+                              +91 76543 21098
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">ICICI Lombard</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-orange-50 text-orange-600 rounded text-xs font-medium"
+                          >General</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-slate-800 font-medium">
+                        ₹32,000/yr
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">10 Jan 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-red-100 text-red-600 rounded-full text-xs font-medium"
+                          >Expired</span
+                        >
+                      </td>
+                      <td class="px-6 py-4">
+                        <button
+                          class="p-2 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600"
+                        >
+                          <svg
+                            class="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewbox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            />
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- New Policy Form Page (Hidden by default) -->
+          <div id="new-policy-page" class="hidden">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-slate-800">
+                Add New Insurance Policy
+              </h2>
+              <p class="text-slate-500 mt-1">
+                Create a new policy entry in the system
+              </p>
+            </div>
+            <form id="new-policy-form" class="space-y-6">
+              <!-- Advisor & Customer Section -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"
+              >
+                <h3
+                  class="text-lg font-semibold text-slate-800 mb-6 flex items-center gap-2"
+                >
+                  <svg
+                    class="w-5 h-5 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
+                  </svg>
+                  Advisor &amp; Customer Information
+                </h3>
+                <div
+                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                >
+                  <div>
+                    <label
+                      for="login-by"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Login By</label
+                    >
+                    <select
+                      id="login-by"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option>Select User</option>
+                      <option>Rajesh Kumar</option>
+                      <option>Sunita Patel</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="advisor-name-field"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Advisor Name</label
+                    >
+                    <input
+                      type="text"
+                      id="advisor-name-field"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="Enter advisor name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="advisor-code"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Advisor Code</label
+                    >
+                    <input
+                      type="text"
+                      id="advisor-code"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="ADV-XXXX"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="reference-by"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Reference By</label
+                    >
+                    <input
+                      type="text"
+                      id="reference-by"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="Reference name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="policy-holder"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Policy Holder Name *</label
+                    >
+                    <input
+                      type="text"
+                      id="policy-holder"
+                      required
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="Enter full name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="mobile-number"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Mobile Number *</label
+                    >
+                    <input
+                      type="tel"
+                      id="mobile-number"
+                      required
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="+91 XXXXX XXXXX"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="contact-person"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Contact Person Name</label
+                    >
+                    <input
+                      type="text"
+                      id="contact-person"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="Alternative contact"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="contact-mobile"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Contact Person Mobile</label
+                    >
+                    <input
+                      type="tel"
+                      id="contact-mobile"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="+91 XXXXX XXXXX"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="email"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Email Address</label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="email@example.com"
+                    />
+                  </div>
+                </div>
+              </div>
+              <!-- Policy Details Section -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"
+              >
+                <h3
+                  class="text-lg font-semibold text-slate-800 mb-6 flex items-center gap-2"
+                >
+                  <svg
+                    class="w-5 h-5 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                  Policy Details
+                </h3>
+                <div
+                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                >
+                  <div>
+                    <label
+                      for="policy-number"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Policy Number *</label
+                    >
+                    <input
+                      type="text"
+                      id="policy-number"
+                      required
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="POL-XXXX-XXXX"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="insurance-company"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Insurance Company *</label
+                    >
+                    <select
+                      id="insurance-company"
+                      required
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option value="">Select Company</option>
+                      <option>LIC India</option>
+                      <option>HDFC Life</option>
+                      <option>ICICI Lombard</option>
+                      <option>SBI Life</option>
+                      <option>Max Life</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="policy-plan"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Policy Plan *</label
+                    >
+                    <select
+                      id="policy-plan"
+                      required
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option value="">Select Plan</option>
+                      <option>Pure Term</option>
+                      <option>Saving – Participating</option>
+                      <option>Saving – Non Participating</option>
+                      <option>ULIP</option>
+                      <option>ILP</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="cover-amount"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Insurance Cover Amount *</label
+                    >
+                    <input
+                      type="number"
+                      id="cover-amount"
+                      required
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="₹ 0"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="extra-cover"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Extra Cover</label
+                    >
+                    <input
+                      type="number"
+                      id="extra-cover"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="₹ 0"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="payment-term"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Payment Term (Years)</label
+                    >
+                    <input
+                      type="number"
+                      id="payment-term"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="10"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="policy-term"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Policy Term (Years)</label
+                    >
+                    <input
+                      type="number"
+                      id="policy-term"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="20"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="lockin-period"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Lock-in Period (Years)</label
+                    >
+                    <input
+                      type="number"
+                      id="lockin-period"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="5"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="premium-amount"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Premium Amount *</label
+                    >
+                    <input
+                      type="number"
+                      id="premium-amount"
+                      required
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="₹ 0"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="ep-amount"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >EP Amount</label
+                    >
+                    <input
+                      type="number"
+                      id="ep-amount"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="₹ 0"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="extra-ep"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Extra EP</label
+                    >
+                    <input
+                      type="number"
+                      id="extra-ep"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="₹ 0"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="payment-mode"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Payment Mode *</label
+                    >
+                    <select
+                      id="payment-mode"
+                      required
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option value="">Select Mode</option>
+                      <option>Monthly</option>
+                      <option>Quarterly</option>
+                      <option>Half Yearly</option>
+                      <option>Yearly</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <!-- Nominee & Personal Information Section -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"
+              >
+                <h3
+                  class="text-lg font-semibold text-slate-800 mb-6 flex items-center gap-2"
+                >
+                  <svg
+                    class="w-5 h-5 text-purple-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                    />
+                  </svg>
+                  Nominee &amp; Personal Information
+                </h3>
+                <div
+                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+                >
+                  <div>
+                    <label
+                      for="nominee-name"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Nominee Name</label
+                    >
+                    <input
+                      type="text"
+                      id="nominee-name"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="Nominee full name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="nominee-share"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Share %</label
+                    >
+                    <input
+                      type="number"
+                      id="nominee-share"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="100"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="relation"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Relation</label
+                    >
+                    <select
+                      id="relation"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option>Select Relation</option>
+                      <option>Spouse</option>
+                      <option>Parent</option>
+                      <option>Child</option>
+                      <option>Sibling</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="height"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Height (cm)</label
+                    >
+                    <input
+                      type="number"
+                      id="height"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="170"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="weight"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Weight (kg)</label
+                    >
+                    <input
+                      type="number"
+                      id="weight"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="70"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="qualification"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Qualification</label
+                    >
+                    <select
+                      id="qualification"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option>Select Qualification</option>
+                      <option>High School</option>
+                      <option>Graduate</option>
+                      <option>Post Graduate</option>
+                      <option>Professional</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="smoking"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Smoking</label
+                    >
+                    <select
+                      id="smoking"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option>No</option>
+                      <option>Yes</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="nature-work"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Nature of Work</label
+                    >
+                    <select
+                      id="nature-work"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option>Salaried</option>
+                      <option>Self-employed</option>
+                    </select>
+                  </div>
+                  <div class="md:col-span-2">
+                    <label
+                      for="medical-history"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Medical History</label
+                    >
+                    <textarea
+                      id="medical-history"
+                      rows="3"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                      placeholder="Any medical conditions or history..."
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+              <!-- Policy Status Section -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"
+              >
+                <h3
+                  class="text-lg font-semibold text-slate-800 mb-6 flex items-center gap-2"
+                >
+                  <svg
+                    class="w-5 h-5 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  Policy Status
+                </h3>
+                <div
+                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                >
+                  <div>
+                    <label
+                      for="login-date"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Policy Login Date</label
+                    >
+                    <input
+                      type="date"
+                      id="login-date"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="policy-status"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Policy Status</label
+                    >
+                    <select
+                      id="policy-status"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      onchange="toggleStatusFields()"
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="issued">Issued</option>
+                      <option value="rejected">Rejected</option>
+                    </select>
+                  </div>
+                  <div id="issued-date-field" class="hidden">
+                    <label
+                      for="issued-date"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Issued Date</label
+                    >
+                    <input
+                      type="date"
+                      id="issued-date"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div id="rejection-reason-field" class="hidden">
+                    <label
+                      for="rejection-reason"
+                      class="block text-sm font-medium text-slate-700 mb-2"
+                      >Rejection Reason</label
+                    >
+                    <select
+                      id="rejection-reason"
+                      class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option>Medical</option>
+                      <option>Income</option>
+                      <option>Documentation</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <!-- Form Actions -->
+              <div class="flex items-center justify-end gap-4">
+                <button
+                  type="button"
+                  onclick="navigateTo('dashboard')"
+                  class="px-6 py-3 bg-slate-100 text-slate-700 rounded-xl font-medium hover:bg-slate-200 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="px-8 py-3 gradient-blue text-white rounded-xl font-medium shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 transition-all"
+                >
+                  Save Policy
+                </button>
+              </div>
+            </form>
+          </div>
+          <!-- Payment Due Page -->
+          <div id="payment-due-page" class="hidden">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-slate-800">Payment Due</h2>
+              <p class="text-slate-500 mt-1">
+                Track upcoming and overdue premium payments
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6"
+            >
+              <div class="flex flex-wrap gap-4">
+                <div class="relative flex-1 min-w-64">
+                  <svg
+                    class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    /></svg
+                  ><input
+                    type="text"
+                    placeholder="Search by customer or policy..."
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border-0 rounded-xl text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <select
+                  class="px-4 py-2.5 bg-slate-100 border-0 rounded-xl text-slate-600 focus:ring-2 focus:ring-blue-500"
+                >
+                  <option>All Companies</option>
+                  <option>LIC India</option>
+                  <option>HDFC Life</option>
+                </select>
+                <select
+                  class="px-4 py-2.5 bg-slate-100 border-0 rounded-xl text-slate-600 focus:ring-2 focus:ring-blue-500"
+                >
+                  <option>All Status</option>
+                  <option>Due</option>
+                  <option>Overdue</option>
+                </select>
+              </div>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+            >
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Customer
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Policy No.
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Company
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Amount
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Due Date
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Status
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold text-sm"
+                          >
+                            AS
+                          </div>
+                          <span class="font-medium text-slate-800"
+                            >Amit Sharma</span
+                          >
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 font-medium text-blue-600">
+                        POL-2024-001
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">LIC India</td>
+                      <td class="px-6 py-4 text-slate-800 font-semibold">
+                        ₹25,000
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">25 Jan 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-red-100 text-red-600 rounded-full text-xs font-medium"
+                          >Due</span
+                        >
+                      </td>
+                      <td class="px-6 py-4">
+                        <button
+                          class="px-3 py-1.5 bg-green-500 text-white rounded-lg text-sm font-medium hover:bg-green-600"
+                        >
+                          Mark Paid
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-semibold text-sm"
+                          >
+                            PK
+                          </div>
+                          <span class="font-medium text-slate-800"
+                            >Priya Kapoor</span
+                          >
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 font-medium text-blue-600">
+                        POL-2024-002
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">HDFC Life</td>
+                      <td class="px-6 py-4 text-slate-800 font-semibold">
+                        ₹18,500
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">28 Jan 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-orange-100 text-orange-600 rounded-full text-xs font-medium"
+                          >Pending</span
+                        >
+                      </td>
+                      <td class="px-6 py-4">
+                        <button
+                          class="px-3 py-1.5 bg-green-500 text-white rounded-lg text-sm font-medium hover:bg-green-600"
+                        >
+                          Mark Paid
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Payment Received Page -->
+          <div id="payment-received-page" class="hidden">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-slate-800">
+                Payment Received
+              </h2>
+              <p class="text-slate-500 mt-1">
+                History of all premium payments received
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+            >
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Receipt No.
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Customer
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Policy No.
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Amount
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Date
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Status
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4 font-medium text-slate-800">
+                        #RCP-2847
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">Suresh Menon</td>
+                      <td class="px-6 py-4 text-blue-600">POL-2024-015</td>
+                      <td class="px-6 py-4 text-slate-800 font-semibold">
+                        ₹45,000
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">20 Jan 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-green-100 text-green-600 rounded-full text-xs font-medium"
+                          >Paid</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4 font-medium text-slate-800">
+                        #RCP-2846
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">Anita Desai</td>
+                      <td class="px-6 py-4 text-blue-600">POL-2024-012</td>
+                      <td class="px-6 py-4 text-slate-800 font-semibold">
+                        ₹28,000
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">18 Jan 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-green-100 text-green-600 rounded-full text-xs font-medium"
+                          >Paid</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Claims Page -->
+          <div id="claims-page" class="hidden">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-slate-800">
+                Claims Management
+              </h2>
+              <p class="text-slate-500 mt-1">
+                Track and manage all insurance claims
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+            >
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Claim ID
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Customer
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Policy
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Claim Amount
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Filed Date
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Status
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4 font-semibold text-slate-800">
+                        #CLM-2847
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">Suresh Menon</td>
+                      <td class="px-6 py-4 text-blue-600">POL-2024-015</td>
+                      <td class="px-6 py-4 text-slate-800 font-semibold">
+                        ₹1,50,000
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">15 Jan 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-orange-100 text-orange-600 rounded-full text-xs font-medium"
+                          >Pending</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4 font-semibold text-slate-800">
+                        #CLM-2846
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">Anita Desai</td>
+                      <td class="px-6 py-4 text-blue-600">POL-2024-012</td>
+                      <td class="px-6 py-4 text-slate-800 font-semibold">
+                        ₹75,000
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">10 Jan 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-green-100 text-green-600 rounded-full text-xs font-medium"
+                          >Approved</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Leads Page -->
+          <div id="leads-page" class="hidden">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-slate-800">Lead Management</h2>
+              <p class="text-slate-500 mt-1">
+                Track and convert potential customers
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+            >
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Lead Name
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Contact
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Interest
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Source
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Status
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 bg-cyan-100 rounded-full flex items-center justify-center text-cyan-600 font-semibold text-sm"
+                          >
+                            NK
+                          </div>
+                          <span class="font-medium text-slate-800"
+                            >Neha Kulkarni</span
+                          >
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">+91 99887 76655</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-xs font-medium"
+                          >Term Insurance</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">Website</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-cyan-100 text-cyan-600 rounded-full text-xs font-medium"
+                          >New</span
+                        >
+                      </td>
+                      <td class="px-6 py-4">
+                        <button
+                          class="px-3 py-1.5 bg-blue-500 text-white rounded-lg text-sm font-medium hover:bg-blue-600"
+                        >
+                          Contact
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Renewals Page -->
+          <div id="renewals-page" class="hidden">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-slate-800">Policy Renewals</h2>
+              <p class="text-slate-500 mt-1">
+                Upcoming policy renewals requiring attention
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+            >
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Policy No.
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Customer
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Company
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Premium
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Renewal Date
+                      </th>
+                      <th
+                        class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4"
+                      >
+                        Status
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-6 py-4 font-semibold text-blue-600">
+                        POL-2024-045
+                      </td>
+                      <td class="px-6 py-4 text-slate-800">Ravi Kumar</td>
+                      <td class="px-6 py-4 text-slate-600">LIC India</td>
+                      <td class="px-6 py-4 text-slate-800 font-semibold">
+                        ₹35,000
+                      </td>
+                      <td class="px-6 py-4 text-slate-600">25 Jan 2025</td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2.5 py-1 bg-orange-100 text-orange-600 rounded-full text-xs font-medium"
+                          >Due Soon</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Companies Page -->
+          <div id="companies-page" class="hidden">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-slate-800">Companies</h2>
+              <p class="text-slate-500 mt-1">
+                Manage insurance companies and branches
+              </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Company Tree -->
+              <div
+                class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"
+              >
+                <h3 class="text-lg font-semibold text-slate-800 mb-4">
+                  Company Hierarchy
+                </h3>
+                <div class="space-y-2">
+                  <!-- LIC -->
+                  <div
+                    class="border border-slate-200 rounded-xl overflow-hidden"
+                  >
+                    <button
+                      onclick="selectCompany('lic')"
+                      class="w-full flex items-center justify-between p-4 bg-blue-50 hover:bg-blue-100 transition-colors"
+                    >
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm"
+                        >
+                          LIC
+                        </div>
+                        <div class="text-left">
+                          <h4 class="font-semibold text-slate-800">
+                            LIC India
+                          </h4>
+                          <p class="text-xs text-slate-500">Life Insurance</p>
+                        </div>
+                      </div>
+                      <svg
+                        class="w-5 h-5 text-slate-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewbox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </button>
+                    <div class="px-4 py-2 space-y-2">
+                      <button
+                        onclick="selectCompany('lic-north')"
+                        class="w-full text-left p-3 hover:bg-slate-50 rounded-lg flex items-center gap-3"
+                      >
+                        <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                        <span class="text-sm text-slate-600"
+                          >LIC North Zone</span
+                        >
+                      </button>
+                      <button
+                        onclick="selectCompany('lic-south')"
+                        class="w-full text-left p-3 hover:bg-slate-50 rounded-lg flex items-center gap-3 ml-4"
+                      >
+                        <div class="w-2 h-2 bg-blue-300 rounded-full"></div>
+                        <span class="text-sm text-slate-500"
+                          >Mumbai Branch</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                  <!-- HDFC -->
+                  <div
+                    class="border border-slate-200 rounded-xl overflow-hidden"
+                  >
+                    <button
+                      onclick="selectCompany('hdfc')"
+                      class="w-full flex items-center justify-between p-4 hover:bg-slate-50 transition-colors"
+                    >
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center text-white font-bold text-sm"
+                        >
+                          HD
+                        </div>
+                        <div class="text-left">
+                          <h4 class="font-semibold text-slate-800">
+                            HDFC Life
+                          </h4>
+                          <p class="text-xs text-slate-500">Life Insurance</p>
+                        </div>
+                      </div>
+                      <svg
+                        class="w-5 h-5 text-slate-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewbox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <!-- ICICI -->
+                  <div
+                    class="border border-slate-200 rounded-xl overflow-hidden"
+                  >
+                    <button
+                      onclick="selectCompany('icici')"
+                      class="w-full flex items-center justify-between p-4 hover:bg-slate-50 transition-colors"
+                    >
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center text-white font-bold text-sm"
+                        >
+                          IC
+                        </div>
+                        <div class="text-left">
+                          <h4 class="font-semibold text-slate-800">
+                            ICICI Lombard
+                          </h4>
+                          <p class="text-xs text-slate-500">
+                            General Insurance
+                          </p>
+                        </div>
+                      </div>
+                      <svg
+                        class="w-5 h-5 text-slate-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewbox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Company Details -->
+              <div
+                class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6"
+              >
+                <div
+                  class="flex items-center gap-4 mb-6 pb-6 border-b border-slate-100"
+                >
+                  <div
+                    class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl"
+                  >
+                    LIC
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-slate-800">LIC India</h3>
+                    <p class="text-slate-500">
+                      Life Insurance Corporation of India
+                    </p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+                  <div class="text-center p-4 bg-blue-50 rounded-xl">
+                    <p class="text-2xl font-bold text-blue-600">847</p>
+                    <p class="text-sm text-slate-600">Total Policies</p>
+                  </div>
+                  <div class="text-center p-4 bg-green-50 rounded-xl">
+                    <p class="text-2xl font-bold text-green-600">₹8.5L</p>
+                    <p class="text-sm text-slate-600">Premium Collected</p>
+                  </div>
+                  <div class="text-center p-4 bg-purple-50 rounded-xl">
+                    <p class="text-2xl font-bold text-purple-600">623</p>
+                    <p class="text-sm text-slate-600">Active Customers</p>
+                  </div>
+                  <div class="text-center p-4 bg-orange-50 rounded-xl">
+                    <p class="text-2xl font-bold text-orange-600">12</p>
+                    <p class="text-sm text-slate-600">Claims</p>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-800 mb-4">
+                    Recent Activity
+                  </h4>
+                  <div class="space-y-3">
+                    <div
+                      class="flex items-center gap-4 p-3 bg-slate-50 rounded-xl"
+                    >
+                      <div
+                        class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-5 h-5 text-green-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewbox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <div class="flex-1">
+                        <p class="text-sm font-medium text-slate-800">
+                          New policy issued - POL-2024-089
+                        </p>
+                        <p class="text-xs text-slate-500">2 hours ago</p>
+                      </div>
+                    </div>
+                    <div
+                      class="flex items-center gap-4 p-3 bg-slate-50 rounded-xl"
+                    >
+                      <div
+                        class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-5 h-5 text-blue-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewbox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                          />
+                        </svg>
+                      </div>
+                      <div class="flex-1">
+                        <p class="text-sm font-medium text-slate-800">
+                          Payment received - ₹25,000
+                        </p>
+                        <p class="text-xs text-slate-500">5 hours ago</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 bg-green-500 text-white px-6 py-4 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 z-50"
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewbox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 13l4 4L19 7"
+        /></svg
+      ><span id="toast-message">Policy saved successfully!</span>
+    </div>
+    <script>
+      // Default configuration
+      const defaultConfig = {
+        company_name: "InsureFlow",
+        advisor_name: "Rajesh Kumar",
+        primary_color: "#3b82f6",
+        secondary_color: "#10b981",
+        text_color: "#1e293b",
+        background_color: "#f8fafc",
+        surface_color: "#ffffff",
+      };
+
+      let config = { ...defaultConfig };
+
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...defaultConfig, ...newConfig };
+
+            const companyNameEl = document.getElementById("company-name");
+            if (companyNameEl)
+              companyNameEl.textContent =
+                config.company_name || defaultConfig.company_name;
+
+            const advisorNameEl = document.getElementById("advisor-name");
+            if (advisorNameEl)
+              advisorNameEl.textContent =
+                config.advisor_name || defaultConfig.advisor_name;
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (value) => {
+                  cfg.primary_color = value;
+                  window.elementSdk.setConfig({ primary_color: value });
+                },
+              },
+              {
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                set: (value) => {
+                  cfg.secondary_color = value;
+                  window.elementSdk.setConfig({ secondary_color: value });
+                },
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  cfg.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                },
+              },
+              {
+                get: () =>
+                  cfg.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  cfg.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                },
+              },
+              {
+                get: () => cfg.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  cfg.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                },
+              },
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined,
+          }),
+          mapToEditPanelValues: (cfg) =>
+            new Map([
+              ["company_name", cfg.company_name || defaultConfig.company_name],
+              ["advisor_name", cfg.advisor_name || defaultConfig.advisor_name],
+            ]),
+        });
+      }
+
+      // Navigation function
+      function navigateTo(page) {
+        const pages = [
+          "dashboard",
+          "policies",
+          "new-policy",
+          "payment-due",
+          "payment-received",
+          "claims",
+          "leads",
+          "renewals",
+          "companies",
+        ];
+
+        pages.forEach((p) => {
+          const pageEl = document.getElementById(p + "-page");
+          if (pageEl) {
+            pageEl.classList.add("hidden");
+          }
+        });
+
+        const targetPage = document.getElementById(page + "-page");
+        if (targetPage) {
+          targetPage.classList.remove("hidden");
+        }
+
+        document.querySelectorAll(".sidebar-item").forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        const activeItem = document.querySelector(`[data-page="${page}"]`);
+        if (activeItem) {
+          activeItem.classList.add("active");
+        }
+      }
+
+      // Toggle submenu
+      function toggleSubmenu(menu) {
+        const submenu = document.getElementById(menu + "-submenu");
+        const arrow = document.getElementById(menu + "-arrow");
+
+        if (submenu) {
+          submenu.classList.toggle("open");
+        }
+        if (arrow) {
+          arrow.style.transform = submenu?.classList.contains("open")
+            ? "rotate(180deg)"
+            : "";
+        }
+      }
+
+      // Toggle status fields
+      function toggleStatusFields() {
+        const status = document.getElementById("policy-status")?.value;
+        const issuedField = document.getElementById("issued-date-field");
+        const rejectionField = document.getElementById(
+          "rejection-reason-field",
+        );
+
+        if (issuedField) {
+          issuedField.classList.toggle("hidden", status !== "issued");
+        }
+        if (rejectionField) {
+          rejectionField.classList.toggle("hidden", status !== "rejected");
+        }
+      }
+
+      // Select company
+      function selectCompany(companyId) {
+        showToast("Company selected: " + companyId);
+      }
+
+      // Show toast notification
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toast-message");
+
+        if (toast && toastMessage) {
+          toastMessage.textContent = message;
+          toast.classList.remove("translate-y-20", "opacity-0");
+
+          setTimeout(() => {
+            toast.classList.add("translate-y-20", "opacity-0");
+          }, 3000);
+        }
+      }
+
+      // Form submission
+      const form = document.getElementById("new-policy-form");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          showToast("Policy saved successfully!");
+          setTimeout(() => navigateTo("policies"), 1500);
+        });
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9ca06d98c54a0332',t:'MTc3MDQ0MTUyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
